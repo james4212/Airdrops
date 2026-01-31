@@ -1,0 +1,23 @@
+async function connectWallet() {
+  if (!window.ethereum) {
+    alert("Please open this site inside MetaMask browser");
+    return;
+  }
+
+  const provider = new ethers.BrowserProvider(window.ethereum);
+  await provider.send("eth_requestAccounts", []);
+
+  const signer = await provider.getSigner();
+  const address = await signer.getAddress();
+  const balance = await provider.getBalance(address);
+  const network = await provider.getNetwork();
+
+  document.getElementById("address").innerText =
+    "Address: " + address;
+
+  document.getElementById("balance").innerText =
+    "Balance: " + ethers.formatEther(balance) + " ETH";
+
+  document.getElementById("network").innerText =
+    "Network: " + network.name;
+}
